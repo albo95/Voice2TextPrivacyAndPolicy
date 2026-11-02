@@ -28,14 +28,15 @@
 
 <main class="legal">
     <h1>Privacy Policy</h1>
-    <p><strong>Last Updated: 14/09/2026</strong></p>
+    <p><strong>Last Updated: 02/11/2026</strong></p>
 
     <h2>1. Overview</h2>
     <p>Matt is designed with privacy in mind. You choose the transcription engine: with <strong>on-device transcription</strong> (Pro) the audio is processed entirely on your iPhone by Apple's speech frameworks and never leaves it; with <strong>AI transcription</strong> (Premium) the audio is processed by a cloud AI provider (AssemblyAI) over an encrypted connection and is not stored. We do not require an account: no email, name, or personal information is collected.</p>
-    <p>Two features send data to third-party AI services, and each one is used <strong>only after you have given your explicit consent inside the app</strong>:</p>
+    <p>Three features send data to third-party AI services, and each one is used <strong>only after you have given your explicit consent inside the app</strong>:</p>
     <ul>
         <li><strong>AI Transcription</strong> (Premium, formerly called "Advanced Transcription") sends the audio you select to <strong>AssemblyAI</strong> to transcribe it, detect the language and recognize the different speakers.</li>
         <li><strong>Summaries and automatic titles</strong> (available in both Pro and Premium) send the transcribed text to our server (<strong>Supabase</strong>), which forwards it to <strong>OpenAI</strong> to generate the summary or the title.</li>
+        <li><strong>Reply</strong> (AI-assisted replies) sends the message you are replying to and the text you write to our server (<strong>Supabase</strong>), which forwards it to <strong>OpenAI</strong> to correct, rewrite or translate your reply.</li>
     </ul>
     <p>The first time you use one of these features, the app shows you an alert explaining what will be sent and to whom, and asks you to accept. If you decline, the feature is not performed and no audio or transcribed text is sent to any third-party AI service. The sections below describe exactly which data leaves your device, when, why, and to whom.</p>
 
@@ -44,6 +45,7 @@
         <li><strong>On-device transcription (Pro):</strong> audio, and its translation, are processed entirely on your device and are never sent anywhere. Works offline.</li>
         <li><strong>AI Transcription (Premium):</strong> if you use it, the selected audio is sent to AssemblyAI to transcribe it, detect the language and recognize speakers, only after you consent. It is not stored and not linked to any personal identity.</li>
         <li><strong>Summaries and automatic titles:</strong> after you consent, the transcribed text is sent to our server (Supabase) and forwarded to OpenAI — only when you explicitly request a summary, or, for automatic title generation, only when you save the audio inside the app. It is not linked to any personal identity.</li>
+        <li><strong>Reply:</strong> after you consent, the message you are replying to and the text you type are sent to our server (Supabase) and forwarded to OpenAI — only when you tap Correct, Rewrite or ask for a reply. The app never sends messages on your behalf: you copy the reply and paste it yourself. It is not linked to any personal identity.</li>
         <li><strong>Consent is requested in the app</strong> the first time you use each of these features, with an alert stating what is sent and to whom. If you decline, nothing is sent.</li>
         <li>No user accounts — no email, name, or personal information collected.</li>
         <li>Firebase Analytics collects only anonymous usage data.</li>
@@ -67,24 +69,27 @@
         <li>Purchase started / completed</li>
         <li>Transcription completed (duration in seconds + language)</li>
         <li>Share Extension opened / closed</li>
-        <li>Actions used (copy, save, translate, summarize)</li>
+        <li>Actions used (copy, save, translate, summarize, reply)</li>
+        <li>Reply used (correct / rewrite, chosen style and language), without any text</li>
     </ul>
     <p><strong>Identifier:</strong> anonymous Firebase Instance ID.</p>
     <p>See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> for details.</p>
 
-    <h2>5. Supabase + OpenAI (Summaries and Auto Titles)</h2>
-    <p><strong>Purpose:</strong> generates summaries and automatic titles for your transcriptions, in both the Pro and Premium plans.</p>
-    <p><strong>Consent:</strong> the first time you request a summary, and the first time a title is generated, the app shows an alert explaining that the transcribed text will be sent to our server and to OpenAI, and asks you to accept. Until you accept, no transcribed text is sent to Supabase or OpenAI. If you decline, the feature is not performed.</p>
+    <h2>5. Supabase + OpenAI (Summaries, Auto Titles and Reply)</h2>
+    <p><strong>Purpose:</strong> generates summaries and automatic titles for your transcriptions, and helps you write replies (Reply), in the Free, Pro and Premium plans.</p>
+    <p><strong>Consent:</strong> the first time you request a summary, the first time a title is generated, and the first time you use Reply, the app shows an alert explaining that the transcribed text will be sent to our server and to OpenAI, and asks you to accept. Until you accept, no transcribed text is sent to Supabase or OpenAI. If you decline, the feature is not performed.</p>
     <p><strong>When it is used (after consent):</strong></p>
     <ul>
         <li><strong>Summaries:</strong> only when you explicitly request a summary.</li>
         <li><strong>Automatic title generation:</strong> <strong>only when you save the audio inside the app</strong>. If you do not save the audio, no title generation is performed and no text is sent.</li>
+        <li><strong>Reply:</strong> only when you tap Correct, Rewrite or ask for a reply.</li>
     </ul>
     <p><strong>Data sent to Supabase (intermediate server):</strong></p>
     <ul>
         <li>Transcribed text (max ~120,000 characters for summaries, max 1,500 for titles)</li>
         <li>Transcription language</li>
         <li>Requested level of detail</li>
+        <li>For Reply: the text of the message you are replying to, the text you wrote, and the chosen language, style and length</li>
     </ul>
     <p>Supabase then forwards the text to OpenAI for processing.</p>
     <p><strong>Authentication:</strong> anonymous (no account, no email).</p>
@@ -104,16 +109,17 @@
     <p>When you use on-device transcription (Pro), no audio or text data is transmitted to external servers during transcription or translation, and both work offline.</p>
     <p>AI Transcription (Premium) instead uses AssemblyAI, described above.</p>
 
-    <h2>8. Apple Intelligence / FoundationModels (Alternative Summaries)</h2>
+    <h2>8. Apple Intelligence / FoundationModels (Alternative Summaries and Replies)</h2>
     <p><strong>Processing:</strong> entirely on-device on iOS 26+.</p>
-    <p>Used as a local fallback when there is no internet connection or OpenAI is unavailable.</p>
+    <p>Used as a local fallback for summaries and replies when there is no internet connection or OpenAI is unavailable.</p>
     <p>No data is transmitted.</p>
 
     <h2>9. How We Collect Data</h2>
     <p>Matt does not collect data in the background and does not build a profile of you. Data is collected only as a direct result of an action you take in the app:</p>
     <ul>
         <li><strong>Audio</strong> is captured by the microphone when you start a recording, or imported when you share a voice message to the app from WhatsApp, Telegram or another app, or when you import an audio or video file. It leaves your device only for AI Transcription (Premium), and only after your consent.</li>
-        <li><strong>Transcribed text</strong> is produced on your device from that audio. It leaves your device only when you request a summary or save an audio (title generation), and only after your consent.</li>
+        <li><strong>Transcribed text</strong> is produced on your device from that audio. It leaves your device only when you request a summary, save an audio (title generation) or use Reply, and only after your consent.</li>
+        <li><strong>Text you write in Reply</strong> leaves your device only when you tap Correct, Rewrite or ask for a reply, and only after your consent. It is not stored by us.</li>
         <li><strong>Usage events</strong> are collected automatically and anonymously by Firebase Analytics while you use the app (see section 4).</li>
         <li><strong>Purchase data</strong> is received from the Apple App Store through RevenueCat when you buy or restore a subscription (see section 3).</li>
     </ul>
@@ -128,11 +134,11 @@
         <li>apply encryption in transit and appropriate security measures;</li>
         <li>retain the data no longer than necessary to deliver the service.</li>
     </ul>
-    <p>The providers we use are: <a href="https://www.assemblyai.com/legal/privacy-policy" target="_blank" rel="noopener">AssemblyAI</a> (AI transcription), <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI</a> (summaries and titles, via its API, which is excluded from model training by default), <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a> (intermediate server), <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Firebase</a> (anonymous analytics) and <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat</a> (subscription management).</p>
+    <p>The providers we use are: <a href="https://www.assemblyai.com/legal/privacy-policy" target="_blank" rel="noopener">AssemblyAI</a> (AI transcription), <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI</a> (summaries, titles and replies, via its API, which is excluded from model training by default), <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a> (intermediate server), <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Firebase</a> (anonymous analytics) and <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat</a> (subscription management).</p>
 
     <h2>11. Local Data (Never Transmitted)</h2>
     <ul>
-        <li>All transcriptions, audio recordings, summaries, and translations are saved only on your device (SwiftData).</li>
+        <li>All transcriptions, audio recordings, summaries, translations and replies are saved only on your device (SwiftData).</li>
         <li>Preferences, language settings, and Pro/Premium status are stored locally (UserDefaults).</li>
     </ul>
 
